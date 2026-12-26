@@ -1,4 +1,17 @@
 const banner = document.querySelector('#access-banner');
+const accessKey = 'icml-2027-access-v1';
+
+function showWorkshop() {
+  banner.remove();
+  document.querySelector('#workshop').hidden = false;
+}
+
+try {
+  if (localStorage.getItem(accessKey) === 'granted') showWorkshop();
+} catch {
+  // Storage is unavailable. Leave the password form in place.
+}
+
 banner.addEventListener('submit', event => {
   event.preventDefault();
   const field = document.querySelector('#workshop-password');
@@ -7,8 +20,12 @@ banner.addEventListener('submit', event => {
     field.select();
     return;
   }
-  banner.remove();
-  document.querySelector('#workshop').hidden = false;
+  try {
+    localStorage.setItem(accessKey, 'granted');
+  } catch {
+    // Visitors can still open the workshop for this page load.
+  }
+  showWorkshop();
 });
 
 const menu = document.querySelector('.menu');

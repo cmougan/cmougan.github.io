@@ -78,7 +78,7 @@ td:last-child{width:130px;text-align:right}
 .breakrow{background:#fafbf9}
 .schedule-note{font-size:13px;color:var(--muted);margin-top:14px}
 #people{background:white}
-.people-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.people-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .person{border:1px solid var(--line);border-radius:8px;padding:22px}
 .person .role{font-size:12px;color:var(--green);font-weight:700;margin-bottom:10px}
 .person h3{font-size:18px}
