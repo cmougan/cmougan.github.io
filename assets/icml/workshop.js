@@ -70,16 +70,83 @@ const contributors = document.querySelector('.contributors');
 if (contributors) {
   const track = contributors.querySelector('.logo-track');
   const list = track.firstElementChild;
-  const toggle = contributors.querySelector('.loop-toggle');
-  const copy = list.cloneNode(true);
-  copy.setAttribute('aria-hidden', 'true');
-  copy.querySelectorAll('a').forEach(link => link.tabIndex = -1);
-  track.append(copy);
-  track.style.animationDuration = Math.max(24, list.children.length * 4) + 's';
-  toggle.hidden = false;
-  contributors.classList.add('looping');
-  toggle.addEventListener('click', () => {
-    const paused = contributors.classList.toggle('paused');
-    toggle.textContent = paused ? 'Resume' : 'Pause';
+  const strip = track.parentElement;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const side of ['prepend', 'append']) {
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.querySelectorAll('a').forEach(link => link.tabIndex = -1);
+    track[side](copy);
+  }
+
+  const hover = matchMedia('(hover: hover)');
+  let width = 0;
+  let pointer = null;
+  let dragged = false;
+  let resumeAt = 0;
+  let previous = 0;
+  let distance = 0;
+  const rest = () => { resumeAt = performance.now() + 3000; };
+
+  // Keep the viewport near the middle copy so either direction stays available.
+  function move(delta) {
+    if (!width) return;
+    let x = strip.scrollLeft + delta;
+    if (x < width / 2) x += width;
+    if (x > width * 1.5) x -= width;
+    strip.scrollLeft = x;
+  }
+  new ResizeObserver(() => {
+    const position = width ? strip.scrollLeft / width : 1;
+    width = list.getBoundingClientRect().width;
+    strip.scrollLeft = position * width;
+  }).observe(list);
+
+  strip.addEventListener('wheel', rest, { passive: true });
+  strip.addEventListener('scrollend', () => {
+    if (!pointer && !strip.matches(':focus-within')) move(0);
   });
+  strip.addEventListener('dragstart', event => event.preventDefault());
+  strip.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    pointer = { id: event.pointerId, x: event.clientX };
+  });
+  strip.addEventListener('pointermove', event => {
+    if (event.pointerId !== pointer?.id || event.pointerType !== 'mouse') return;
+    const delta = pointer.x - event.clientX;
+    if (!dragged && Math.abs(delta) < 5) return;
+    if (!dragged && event.isTrusted) strip.setPointerCapture(event.pointerId);
+    strip.classList.add('dragging');
+    dragged = true;
+    move(delta);
+    pointer.x = event.clientX;
+  });
+  function release(event) {
+    if (event.pointerId !== pointer?.id) return;
+    pointer = null;
+    strip.classList.remove('dragging');
+    rest();
+  }
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  strip.addEventListener('click', event => {
+    if (dragged && event.detail) event.preventDefault();
+  }, true);
+
+  function advance(now) {
+    const elapsed = Math.min(now - previous, 50);
+    previous = now;
+    if (!reduced.matches && !pointer && now > resumeAt &&
+        !(hover.matches && strip.matches(':hover')) &&
+        !strip.matches(':focus-visible, :has(:focus-visible)')) {
+      distance += elapsed * 0.032;
+      if (distance >= 1) {
+        move(Math.floor(distance));
+        distance %= 1;
+      }
+    }
+    requestAnimationFrame(advance);
+  }
+  requestAnimationFrame(advance);
 }

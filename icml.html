@@ -19,7 +19,7 @@
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <div class="wrap nav"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Open-Weight AI Safety</a><button type="button" class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
-<nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#themes">Themes</a><a href="#schedule">Schedule</a><a href="#people">Speakers</a><a href="#organisers">Organisers</a><a href="#advisory">Advisory board</a><a href="#call">Call for papers</a><a href="#dates">Dates</a></nav></div></header>
+<nav class="navlinks" id="navlinks" aria-label="Main navigation"><a href="#about">About</a><a href="#themes">Themes</a><a href="#schedule">Schedule</a><a href="#people">Speakers</a><a href="#advisory">Advisory board</a><a href="#organisers">Organisers</a><a href="#call">Call for papers</a><a href="#dates">Dates</a></nav></div></header>
 <main id="main">
 <div class="hero" id="top">
 <div class="wrap">
@@ -27,7 +27,7 @@
 <p class="eyebrow">ICML 2027 · 5 or 6 August · Rio de Janeiro, Brazil</p>
 <h1>Safety of <span>Open-Weight</span> Foundation Models</h1>
 <p class="subtitle">First Workshop on Risk Mitigation and Evaluation</p>
-<p class="hero-description">Bringing together researchers, open-model developers and safety practitioners to advance effective, durable safeguards for open-weight AI.</p>
+<p class="hero-description">Bringing together researchers, open-model developers, safety practitioners and regulators to advance effective, durable safeguards for open-weight AI.</p>
 <div class="actions"><a class="btn btn-primary" href="#call">Call for papers <span aria-hidden="true">→</span></a><a class="btn btn-secondary" href="#schedule">View schedule</a></div></div>
 
 </div><img class="rio" src="assets/icml/rio/rio-onda.svg" alt="Illustration of Sugarloaf Mountain and Guanabara Bay"></div>
@@ -46,9 +46,8 @@
 </div>
 <div class="wrap partners-inner contributors">
   <div class="partners-label">Contributors<br>To be confirmed
-    <button type="button" class="loop-toggle" hidden>Pause</button>
   </div>
-  <div class="logo-window">
+  <div class="logo-window" role="region" aria-label="Contributors" tabindex="0">
     <div class="logo-track">
       <div class="partner-list">
         <a href="https://apartresearch.com/"><img src="assets/icml/board/apart.svg" alt="">Apart Research</a>
@@ -58,22 +57,24 @@
         <a href="https://bfl.ai/"><img src="assets/icml/board/bfl.svg" alt="Black Forest Labs"></a>
         <a href="https://mistral.ai/"><img src="assets/icml/board/mistral.svg" alt="Mistral AI"></a>
         <a href="https://www.prolific.com/"><img src="assets/icml/board/prolific.png" alt="">Prolific</a>
+        <a href="https://www.irregular.com/"><img src="assets/icml/board/irregular.png" alt="">Irregular</a>
         <a href="https://algorithmaudit.eu/"><img src="assets/icml/board/algorithm-audit.svg" alt="Algorithm Audit"></a>
       </div>
     </div>
   </div>
-</div></div>
+</div>
+</div>
 <section id="about">
 <div class="wrap">
 <div class="two-col">
 <div>
 <p class="eyebrow">Motivation</p>
 <h2>Making open AI safer</h2>
-<p>As AI capabilities grow, so do the risks of misuse: cyberattacks, non-consensual intimate images, fraud and scamms, covert operations, how do we decide which models are safe to release and under which conditions?</p>
-<p>Open weights support AI sovereignty by letting users inspect, adapt and run models locally. Clear, proportionate release criteria can help smaller developers and research teams contribute to open AI safely.</p>
-<p>This workshop asks how to test safeguards before release and whether they still work after others modify the model.</p></div>
+<p>As AI capabilities grow, so do misuse risks such as cyberattacks, non-consensual intimate images, fraud and scamms, covert operations, how do we decide which models are safe to release and under which conditions?</p>
+<p>On one hand, open weights support AI sovereignty by letting users inspect, adapt and run models locally. Clear, proportionate release criteria can help smaller developers and research teams contribute to open AI safely. On the other hand, open-source models could be the main source of these risks if not properly mitigated.</p>
+<p>This workshop asks which mitigations can be implemented before release and whether they still work after others modify the model.</p></div>
 <aside class="question"><strong>Research question</strong>
-<p>What minimum mitigations should be in place before releasing an open-weight model?</p></aside></div>
+<p>What minimum should be in place before releasing an open-weight model?</p></aside></div>
 <details class="reading">
 <summary>Incident evidence and supporting research</summary>
 <ul>
@@ -166,30 +167,38 @@
 <div>
 <h2>Workshop schedule</h2>
 <p class="quiet">Full-day, in-person programme · Rio de Janeiro</p></div><span class="quiet">Local time · BRT (UTC−3)</span></div>
-<p>Each risk session gives the main speaker 20 minutes, followed by two commentators with 5 minutes each and 20 minutes for audience discussion.</p>
+<p>Each risk session gives the main speaker 20 minutes, followed by two commentators with 10 minutes each and 10 minutes for audience discussion.</p>
 <p class="quiet">The speakers and commentators listed below are proposed for each session. Participation is subject to confirmation.</p>
 <div class="tablewrap">
 <table>
 <thead>
-<tr><th scope="col">Time</th><th scope="col">Session</th><th scope="col">Format</th></tr></thead>
+<tr><th scope="col">Time</th><th scope="col">Session</th></tr></thead>
 <tbody>
-<tr><td>10:15–10:30</td><td>Welcome and workshop goals</td><td><span class="type">Opening</span></td></tr>
+<tr><td>10:15–10:30</td><td>Welcome and workshop goals</td></tr>
 <tr><td>10:30–11:20</td><td><strong>Cybersecurity</strong>
-<div class="quiet">Main speaker · Moonshot AI</div>
-<div class="quiet">Commentators · Pattern Labs and Thorsten Holz (Max Planck Institute for Security and Privacy)</div></td><td><span class="type">Risk session</span></td></tr>
+<dl class="session-roles">
+  <div><dt>Main speaker</dt><dd>Moonshot AI</dd></div>
+  <div><dt>Commentators</dt><dd>Irregular<small>Formerly Pattern Labs</small></dd><dd>Thorsten Holz<small>Max Planck Institute for Security and Privacy</small></dd></div>
+</dl></td></tr>
 <tr><td>11:20–12:10</td><td><strong>CBRN</strong>
-<div class="quiet">Main speaker · Z.ai</div>
-<div class="quiet">Commentators · UK AI Security Institute (AISI) and Stephen Casper</div></td><td><span class="type">Risk session</span></td></tr>
-<tr><td>12:10–12:55</td><td>Poster session I</td><td><span class="type poster">Posters</span></td></tr>
-<tr class="breakrow"><td>12:55–14:00</td><td>Lunch</td><td><span class="type break">Lunch</span></td></tr>
+<dl class="session-roles">
+  <div><dt>Main speaker</dt><dd>Z.ai</dd></div>
+  <div><dt>Commentators</dt><dd>UK AI Security Institute (AISI)</dd><dd>Stephen Casper</dd></div>
+</dl></td></tr>
+<tr><td>12:10–12:55</td><td>Poster session I</td></tr>
+<tr class="breakrow"><td>12:55–14:00</td><td>Lunch</td></tr>
 <tr><td>14:00–14:50</td><td><strong>NCII and CSAM</strong>
-<div class="quiet">Main speaker · Black Forest Labs</div>
-<div class="quiet">Commentators · Algorithm Audit and one commentator to be announced</div></td><td><span class="type">Risk session</span></td></tr>
+<dl class="session-roles">
+  <div><dt>Main speaker</dt><dd>Black Forest Labs</dd></div>
+  <div><dt>Commentators</dt><dd>Algorithm Audit</dd><dd><em>To be announced</em></dd></div>
+</dl></td></tr>
 <tr><td>14:50–15:40</td><td><strong>Harmful manipulation</strong>
-<div class="quiet">Main speaker · Google</div>
-<div class="quiet">Commentators · Apart Research and Transluce</div></td><td><span class="type">Risk session</span></td></tr>
-<tr><td>15:40–16:25</td><td>Poster session II</td><td><span class="type poster">Posters</span></td></tr>
-<tr><td>16:25–17:25</td><td>What minimum safeguards should be in place before releasing model weights publicly?</td><td><span class="type panel">Closing panel</span></td></tr>
+<dl class="session-roles">
+  <div><dt>Main speaker</dt><dd>Google</dd></div>
+  <div><dt>Commentators</dt><dd>Apart Research</dd><dd>Transluce</dd></div>
+</dl></td></tr>
+<tr><td>15:40–16:25</td><td>Poster session II</td></tr>
+<tr><td>16:25–17:25</td><td><strong>Closing panel</strong><br>What minimum safeguards should be in place before releasing model weights publicly?</td></tr>
 </tbody></table></div></div></section>
 <section id="people">
   <div class="wrap">
@@ -209,28 +218,9 @@
     <p class="panel-note">Additional speakers, commentators and panellists will be announced as they confirm.</p>
   </div>
 </section>
-<section id="organisers">
-<div class="wrap">
-<h2>Organising committee</h2>
-<p class="section-intro">The four involved organisations bring complementary expertise in AI risk evaluation, open-model development, research and the open-source ecosystem.</p>
-<div class="organiser-grid">
-<article class="org"><img class="portrait" src="images/me.jpg" alt="" loading="lazy">
-<h3>Carlos Mougan</h3>
-<div class="orgname">European AI Office</div>
-<p>Incident-informed evaluation priorities, risk-area coordination and systemic risk management.</p><a href="https://cmougan.eu/">Personal website →</a></article>
-<article class="org">
-<h3>Hugging Face</h3>
-<p>Open-model community engagement, evaluation tools and responsible disclosure.</p><a href="https://huggingface.co/">Organisation website →</a></article>
-<article class="org">
-<h3>Oxford OATML</h3>
-<p>Technical research programme, uncertainty, robustness and evaluation methodologies.</p><a href="https://oatml.cs.ox.ac.uk/">Lab website →</a></article>
-<article class="org">
-<h3>SOFAIR</h3>
-<p>Training-time safety interventions and practical open-model development.</p><a href="https://www.sofair.uk/">Project website →</a></article>
-</div></div></section>
 <section id="advisory">
   <div class="wrap">
-    <h2>Advisory board</h2>
+    <h2>Contributors and Advisory board</h2>
     <p class="section-intro">Potential organizations -- to be confirmed</p>
     <div class="board-grid">
       <a href="https://apartresearch.com/"><img src="assets/icml/board/apart.svg" alt="" loading="lazy">Apart Research</a>
@@ -240,10 +230,33 @@
       <a href="https://bfl.ai/"><img src="assets/icml/board/bfl.svg" alt="Black Forest Labs" loading="lazy"></a>
       <a href="https://mistral.ai/"><img src="assets/icml/board/mistral.svg" alt="Mistral AI" loading="lazy"></a>
       <a href="https://www.prolific.com/"><img src="assets/icml/board/prolific.png" alt="" loading="lazy">Prolific</a>
+      <a href="https://www.irregular.com/"><img src="assets/icml/board/irregular.png" alt="" loading="lazy">Irregular</a>
       <a href="https://algorithmaudit.eu/"><img src="assets/icml/board/algorithm-audit.svg" alt="Algorithm Audit" loading="lazy"></a>
     </div>
   </div>
 </section>
+<section id="organisers">
+<div class="wrap">
+<h2>Organising committee</h2>
+<p class="section-intro">Involved organisations.</p>
+<div class="organiser-grid">
+<article class="org"><img class="portrait" src="images/me.jpg" alt="" loading="lazy">
+<h3>Carlos Mougan</h3>
+<div class="orgname"><img class="org-logo" src="assets/icml/partners/ec.svg" alt="" loading="lazy">European AI Office</div>
+<a href="https://cmougan.eu/">Personal website →</a></article>
+<article class="org">
+<img class="org-logo" src="assets/icml/partners/hf.svg" alt="" loading="lazy">
+<h3>Hugging Face</h3>
+<a href="https://huggingface.co/">Organisation website →</a></article>
+<article class="org">
+<img class="org-logo" src="assets/icml/partners/oxford.svg" alt="" loading="lazy">
+<h3>Oxford OATML</h3>
+<a href="https://oatml.cs.ox.ac.uk/">Lab website →</a></article>
+<article class="org">
+<img class="org-logo" src="assets/icml/partners/sofair.webp" alt="" loading="lazy">
+<h3>SOFAIR</h3>
+<a href="https://www.sofair.uk/">Project website →</a></article>
+</div></div></section>
 <section id="call">
 <div class="wrap">
 <div class="call-layout">
@@ -278,7 +291,7 @@
 <div><dt>Format</dt><dd>ICML</dd></div>
 <div><dt>Submission platform</dt><dd>OpenReview</dd></div>
 <div><dt>Review</dt><dd>Double-blind</dd></div>
-<div><dt>Acceptance target</dt><dd>50 papers</dd></div>
+<div><dt>Acceptance target</dt><dd>40-50 papers</dd></div>
 <div><dt>Proceedings</dt><dd>Non-archival</dd></div>
 <div><dt>Presentation</dt><dd>Poster / selected commentary</dd></div></dl>
 <p class="notice">Submissions and reviewer registration are not yet open. Submission links and further details will be announced.</p></aside>

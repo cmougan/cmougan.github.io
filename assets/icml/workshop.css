@@ -70,11 +70,18 @@ table{width:100%;border-collapse:collapse;text-align:left}
 th{background:#f3eee8;padding:13px 20px;font-size:12px;color:#494958;text-transform:uppercase;letter-spacing:.08em}
 td{padding:13px 20px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
 td:first-child{font-variant-numeric:tabular-nums;white-space:nowrap;width:165px;color:#363749;font-weight:650;font-size:14px}
-td:last-child{width:130px;text-align:right}
-.type{display:inline-block;font-size:11px;font-weight:650;border-radius:4px;padding:2px 7px;background:#e4f2e9;color:#235e4b;white-space:nowrap}
-.type.break{background:#f0f2f0;color:#626c67}
-.type.panel{background:#f7ecd7;color:#735519}
-.type.poster{background:#e8edf7;color:#405c83}
+.session-roles{display:grid;grid-template-columns:1fr 2fr;margin:10px 0 3px;line-height:1.4}
+.session-roles div{padding-right:14px}
+.session-roles div+div{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;border-left:1px solid var(--line);padding:0 0 0 18px}
+.session-roles dt{grid-column:1/-1;color:var(--muted);font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase}
+.session-roles div:first-child dt{color:var(--green);margin-bottom:4px}
+.session-roles dd{margin:0;font-size:14px;font-weight:550}
+.session-roles small,.session-roles em{display:block;color:var(--muted);font-size:12px;font-weight:400}
+@media(max-width:940px){
+  .session-roles{grid-template-columns:1fr;gap:10px}
+  .session-roles div+div{grid-template-columns:1fr;border:0;padding:0}
+  .session-roles dd{font-size:13px}
+}
 .breakrow{background:#fafbf9}
 .schedule-note{font-size:13px;color:var(--muted);margin-top:14px}
 #people{background:white}
@@ -86,6 +93,8 @@ td:last-child{width:130px;text-align:right}
 .panel-note{margin-top:18px;font-size:14px;color:var(--muted)}
 .organiser-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px;margin-top:24px}
 .org{border-top:1px solid var(--line);padding:20px 0}
+.org > .org-logo{float:left;width:82px;height:60px;margin-right:18px;object-fit:contain}
+.orgname .org-logo{width:42px;height:auto;vertical-align:middle;margin-right:6px}
 .org h3{font-size:18px;margin:0 0 4px}
 .org .orgname{font-size:13px;color:var(--green);font-weight:650;margin-bottom:8px}
 .org p{font-size:14px;color:var(--muted);margin:0}
@@ -144,8 +153,6 @@ section{padding:48px 0}
 th,td{padding:11px 10px}
 td:first-child{font-size:12px;width:auto}
 td:nth-child(2){font-size:13px}
-td:last-child{width:auto}
-td:last-child,.tablewrap th:last-child{display:none}
 .dates{grid-template-columns:1fr 1fr}
 .footer-inner{display:block}
 .footer-inner>a{display:inline-block;margin-top:14px}
@@ -188,23 +195,9 @@ h2{font-weight:700;letter-spacing:-.035em}
 .contributors img[alt=""]{width:24px;height:24px}
 @media(min-width:941px){.board-grid a:last-child:nth-child(3n+1){grid-column:2}}
 
-.logo-window{flex:1;min-width:0;container-type:inline-size}
-.logo-track [aria-hidden=true]{display:none}
-.loop-toggle{margin-top:6px;color:var(--ink);background:white;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
-.loop-toggle:not([hidden]){display:block}
-@keyframes scroll-logos{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:no-preference){
-  .looping .logo-window{overflow:clip}
-  .looping:not(.paused) .logo-track:not(:has(:focus-visible)){
-    display:flex;width:max-content;animation:scroll-logos 28s linear infinite
-  }
-  .looping:not(.paused) .logo-track:not(:has(:focus-visible)) .partner-list{
-    display:flex;flex:none;flex-wrap:nowrap;min-width:100cqw;
-    gap:clamp(28px,4vw,60px);padding-right:clamp(28px,4vw,60px)
-  }
-  .looping:not(.paused) .logo-track:not(:has(:focus-visible)) a{flex-direction:row;white-space:nowrap;flex:none}
-  @media(hover:hover){
-    .looping:not(.paused) .logo-track:hover:not(:has(:focus-visible)){animation-play-state:paused}
-  }
-}
-@media(prefers-reduced-motion:reduce){.loop-toggle:not([hidden]){display:none}}
+.logo-window{flex:1;min-width:0;container-type:inline-size;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;overscroll-behavior-x:contain}
+.logo-window::-webkit-scrollbar{display:none}
+.logo-track{display:flex;width:max-content;padding-block:5px}
+.logo-track .partner-list{display:flex;flex:none;flex-wrap:nowrap;min-width:100cqw;gap:clamp(28px,4vw,60px);padding-right:clamp(28px,4vw,60px)}
+.logo-track a{flex-direction:row;white-space:nowrap;flex:none}
+.logo-window.dragging,.logo-window.dragging a{cursor:grabbing}
