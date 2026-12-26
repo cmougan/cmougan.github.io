@@ -9,6 +9,13 @@
 <link rel="stylesheet" href="assets/icml/workshop.css">
 </head>
 <body>
+<form id="access-banner">
+  <label for="workshop-password">ICML 2027 · Workshop password</label>
+  <input id="workshop-password" type="password" required autofocus autocomplete="current-password">
+  <button class="btn btn-primary" type="submit">Enter</button>
+  <span role="alert"></span>
+</form>
+<div id="workshop" hidden>
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <div class="wrap nav"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Open-Weight AI Safety</a><button type="button" class="menu" aria-expanded="false" aria-controls="navlinks">Menu</button>
@@ -210,7 +217,7 @@
 <section id="advisory">
   <div class="wrap">
     <h2>Advisory board</h2>
-    <p class="section-intro">Prospective member organisations</p>
+    <p class="section-intro">Potential organizations -- to be confirmed</p>
     <div class="board-grid">
       <a href="https://apartresearch.com/"><img src="assets/icml/board/apart.svg" alt="" loading="lazy">Apart Research</a>
       <a href="https://transluce.org/"><img src="assets/icml/board/transluce.ico" alt="" loading="lazy">Transluce</a>
@@ -284,6 +291,7 @@
 <footer>
 <div class="wrap footer-inner">
 <div><strong>Open-Weight AI Safety · ICML 2027</strong></div><a href="https://icml.cc/Conferences/2027/CallForWorkshops">ICML workshop call ↗</a></div></footer>
+</div>
 <script src="assets/icml/workshop.js"></script>
 </body>
 </html>

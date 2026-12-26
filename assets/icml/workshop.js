@@ -1,3 +1,16 @@
+const banner = document.querySelector('#access-banner');
+banner.addEventListener('submit', event => {
+  event.preventDefault();
+  const field = document.querySelector('#workshop-password');
+  if (field.value !== '1234') {
+    banner.querySelector('[role=alert]').textContent = 'Incorrect password. Try again.';
+    field.select();
+    return;
+  }
+  banner.remove();
+  document.querySelector('#workshop').hidden = false;
+});
+
 const menu = document.querySelector('.menu');
 const nav = document.querySelector('.navlinks');
 const links = [...nav.querySelectorAll('a')];

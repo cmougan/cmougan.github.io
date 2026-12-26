@@ -174,3 +174,8 @@ h2{font-weight:700;letter-spacing:-.035em}
 @media(max-width:540px){.board-grid{gap:8px}
 .board-grid a{flex-direction:column;text-align:center;padding:10px;font-size:14px;min-height:88px}
 .board-grid img[alt=""]{width:24px}}
+
+#access-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:22px;background:var(--ink);color:white}
+#access-banner input{font:inherit;padding:7px 12px;border:0;border-radius:8px;max-width:100%}
+#access-banner button{cursor:pointer}
+#access-banner [role=alert]:empty{display:none}
