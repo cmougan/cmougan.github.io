@@ -1,7 +1,13 @@
 # Carlos Mougan
 
-Edit the homepage in `index.html`, layout and print styles in `style.css`, and navigation and animation in `script.js`. No build step is required.
+## Public pages
 
-Open `index.html` in a browser to preview. Check the mobile menu, section links, animation controls and CV before publishing. The decorative image and analytics use external services.
+| Page | Files |
+| --- | --- |
+| Homepage | `index.html`, `assets/home/style.css`, `assets/home/script.js` |
+| Workshop | `icml.html`, `assets/icml/workshop.css`, `assets/icml/workshop.js` |
+| Rio artwork preview | `rio-preview.html` |
 
-Keep `CNAME`, `cmougan_CV.pdf` and existing image paths stable. The separate `soteu/` page has its own files. Check external links to archived documents before deploying this branch.
+Keep `CNAME`, `cmougan_CV.pdf` and the homepage images in `images/` at their current paths. Workshop images live in `assets/icml/`, grouped into `board/`, `partners/` and `rio/`. All images are public.
+
+Edit the HTML, CSS and JavaScript directly. No build step is required. Check the mobile menus, section links, animation controls and CV before publishing.
