@@ -179,3 +179,32 @@ h2{font-weight:700;letter-spacing:-.035em}
 #access-banner input{font:inherit;padding:7px 12px;border:0;border-radius:8px;max-width:100%}
 #access-banner button{cursor:pointer}
 #access-banner [role=alert]:empty{display:none}
+
+.contributors{border-top:1px solid var(--line);padding-block:18px}
+.contributors .partners-label{flex:0 0 120px}
+.contributors .partner-list{gap:16px;justify-content:space-evenly}
+.contributors a{font-size:13px;gap:6px;justify-content:center}
+.contributors img{height:28px;max-width:min(100%,100px)}
+.contributors img[alt=""]{width:24px;height:24px}
+@media(min-width:941px){.board-grid a:last-child:nth-child(3n+1){grid-column:2}}
+
+.logo-window{flex:1;min-width:0;container-type:inline-size}
+.logo-track [aria-hidden=true]{display:none}
+.loop-toggle{margin-top:6px;color:var(--ink);background:white;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+.loop-toggle:not([hidden]){display:block}
+@keyframes scroll-logos{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:no-preference){
+  .looping .logo-window{overflow:clip}
+  .looping:not(.paused) .logo-track:not(:has(:focus-visible)){
+    display:flex;width:max-content;animation:scroll-logos 28s linear infinite
+  }
+  .looping:not(.paused) .logo-track:not(:has(:focus-visible)) .partner-list{
+    display:flex;flex:none;flex-wrap:nowrap;min-width:100cqw;
+    gap:clamp(28px,4vw,60px);padding-right:clamp(28px,4vw,60px)
+  }
+  .looping:not(.paused) .logo-track:not(:has(:focus-visible)) a{flex-direction:row;white-space:nowrap;flex:none}
+  @media(hover:hover){
+    .looping:not(.paused) .logo-track:hover:not(:has(:focus-visible)){animation-play-state:paused}
+  }
+}
+@media(prefers-reduced-motion:reduce){.loop-toggle:not([hidden]){display:none}}

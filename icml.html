@@ -33,7 +33,7 @@
 </div><img class="rio" src="assets/icml/rio/rio-onda.svg" alt="Illustration of Sugarloaf Mountain and Guanabara Bay"></div>
 <div class="partners">
 <div class="wrap partners-inner">
-  <span class="partners-label">Involved organisations</span>
+  <span class="partners-label">Organized by</span>
   <div class="partner-list">
     <a href="https://huggingface.co/"><img src="assets/icml/partners/hf.svg" alt="">
 <div>Hugging Face</div></a>
@@ -43,6 +43,24 @@
 <div>OATML<span>University of Oxford</span></div></a>
     <a href="https://www.sofair.uk/"><img src="assets/icml/partners/sofair.webp" alt="SOFAIR"></a>
   </div>
+</div>
+<div class="wrap partners-inner contributors">
+  <div class="partners-label">Contributors<br>To be confirmed
+    <button type="button" class="loop-toggle" hidden>Pause</button>
+  </div>
+  <div class="logo-window">
+    <div class="logo-track">
+      <div class="partner-list">
+        <a href="https://apartresearch.com/"><img src="assets/icml/board/apart.svg" alt="">Apart Research</a>
+        <a href="https://transluce.org/"><img src="assets/icml/board/transluce.ico" alt="">Transluce</a>
+        <a href="https://www.securite-ia.fr/"><img src="assets/icml/board/cesia.svg" alt="CeSIA"></a>
+        <a href="https://cohere.com/"><img src="assets/icml/board/cohere.svg" alt="Cohere"></a>
+        <a href="https://bfl.ai/"><img src="assets/icml/board/bfl.svg" alt="Black Forest Labs"></a>
+        <a href="https://mistral.ai/"><img src="assets/icml/board/mistral.svg" alt="Mistral AI"></a>
+        <a href="https://www.prolific.com/"><img src="assets/icml/board/prolific.png" alt="">Prolific</a>
+      </div>
+    </div>
+  </div>
 </div></div>
 <section id="about">
 <div class="wrap">
@@ -50,14 +68,15 @@
 <div>
 <p class="eyebrow">Motivation</p>
 <h2>Making open AI safer</h2>
-<p>Recent AI safety incidents, ranging from AI-assisted cyber espionage and concerning biological misuse attempts to sycophancy and the generation of sexual abuse imagery, underscore the need for effective, measurable mitigations.</p>
-<p>Open-weight foundation models support transparency, independent research and adaptation. Yet once weights are available, developers cannot fully control downstream modifications or deployment. Existing safeguards may become less effective as models are adapted.</p>
-<p>These incidents do not establish that open weights caused the harms. They motivate research on safeguards before capabilities proliferate, and on how to preserve the benefits of openness while reducing serious risks.</p></div>
+<p>As AI capabilities grow, so do the risks of misuse: cyberattacks, non-consensual intimate images, fraud and scamms, covert operations, how do we decide which models are safe to release and under which conditions?</p>
+<p>Open weights support AI sovereignty by letting users inspect, adapt and run models locally. Clear, proportionate release criteria can help smaller developers and research teams contribute to open AI safely.</p>
+<p>This workshop asks how to test safeguards before release and whether they still work after others modify the model.</p></div>
 <aside class="question"><strong>Research question</strong>
-<p>What minimum safeguards should be in place before releasing an open-weight model?</p></aside></div>
+<p>What minimum mitigations should be in place before releasing an open-weight model?</p></aside></div>
 <details class="reading">
 <summary>Incident evidence and supporting research</summary>
 <ul>
+<li><a href="https://blog.checkpoint.com/research/the-trends-defining-cyber-security-in-2026-cyber-security-report-2026">Check Point (2026): Global cyberattack trends</a></li>
 <li><a href="https://www.anthropic.com/news/disrupting-AI-espionage">Anthropic (2025): AI-assisted cyber espionage</a></li>
 <li><a href="https://openai.com/index/sycophancy-in-gpt-4o/">OpenAI (2025): Sycophancy in GPT-4o</a></li>
 <li><a href="https://openai.com/index/hugging-face-incident-and-the-road-ahead/">OpenAI (2026): The Hugging Face incident</a></li>
@@ -84,7 +103,7 @@
 <p>How can multimodal systems prevent the creation of non-consensual intimate imagery and child sexual abuse material?</p></article>
         <article>
 <h3>Harmful manipulation</h3>
-<p>How can we detect and reduce deception, coercion and sycophancy across languages and sustained interactions?</p></article>
+<p>How can safeguards curb coordinated influence operations, AI-enabled fraud at scale and commercial uses of AI that steer users against their interests?</p></article>
       </div>
     </details>
     <details class="theme">
@@ -213,6 +232,7 @@
       <a href="https://cohere.com/"><img src="assets/icml/board/cohere.svg" alt="Cohere" loading="lazy"></a>
       <a href="https://bfl.ai/"><img src="assets/icml/board/bfl.svg" alt="Black Forest Labs" loading="lazy"></a>
       <a href="https://mistral.ai/"><img src="assets/icml/board/mistral.svg" alt="Mistral AI" loading="lazy"></a>
+      <a href="https://www.prolific.com/"><img src="assets/icml/board/prolific.png" alt="" loading="lazy">Prolific</a>
     </div>
   </div>
 </section>
@@ -221,7 +241,8 @@
 <div class="call-layout">
 <div>
 <h2>Call for papers</h2>
-<p>We welcome 4–8-page research, policy and position papers on which safeguards are essential before releasing model weights and how to assess whether they work.</p>
+<p>We welcome research, policy and position papers on which safeguards are essential before releasing model weights and how to assess whether they work.</p>
+<p><strong>Submissions must use the ICML format and be no more than 4 pages long.</strong></p>
 <p>We aim to accept 50 papers for poster presentations. We’ll invite selected authors to give a short talk as well.</p>
 <p>Your paper can cover one or more of our <a href="#themes">research themes</a>.</p>
 <ul class="call-list">
@@ -240,17 +261,19 @@
 <h3>Responsible research</h3>
 <p>Research involving sensitive capabilities or illegal content must follow lawful, ethical protocols and appropriate responsible disclosure practices.</p>
 <h3>After the workshop</h3>
+<p>The workshop is non-archival. We’ll invite the authors of the strongest submissions to contribute to a follow-up position paper.</p>
 <p>We plan to publish a summary of the research priorities and gaps in evaluation that emerge from the discussion.</p></div>
 <aside class="submission">
 <h3>Submission guidelines</h3>
 <dl>
-<div><dt>Paper length</dt><dd>4–8 pages</dd></div>
+<div><dt>Paper length</dt><dd>4 pages maximum</dd></div>
+<div><dt>Format</dt><dd>ICML</dd></div>
 <div><dt>Submission platform</dt><dd>OpenReview</dd></div>
 <div><dt>Review</dt><dd>Double-blind</dd></div>
 <div><dt>Acceptance target</dt><dd>50 papers</dd></div>
 <div><dt>Proceedings</dt><dd>Non-archival</dd></div>
 <div><dt>Presentation</dt><dd>Poster / selected talk</dd></div></dl>
-<p class="notice">Submissions and reviewer registration are not yet open. Final guidelines, formatting requirements and links will be announced.</p></aside>
+<p class="notice">Submissions and reviewer registration are not yet open. Submission links and further details will be announced.</p></aside>
 </div></div></section>
 <section id="dates">
 <div class="wrap">
@@ -271,10 +294,10 @@
 
 <details>
 <summary>What types of submissions will be considered?</summary>
-<p>We welcome 4–8-page research, policy and position papers, including theoretical work, empirical studies, reproducible benchmarks and negative results.</p></details>
+<p>We welcome research, policy and position papers, including theoretical work, empirical studies, reproducible benchmarks and negative results. All submissions must use the ICML format and fit within 4 pages.</p></details>
 <details>
 <summary>Will proceedings be archival?</summary>
-<p>The workshop is non-archival.</p></details>
+<p>No. The workshop is non-archival. Authors of the strongest submissions will be invited to contribute to a follow-up position paper.</p></details>
 <details>
 <summary>Can I submit or volunteer as a reviewer now?</summary>
 <p>Not yet. Submission and reviewer registration details will be released once available.</p></details>
